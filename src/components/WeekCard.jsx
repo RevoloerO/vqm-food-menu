@@ -1,62 +1,281 @@
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import StatusBadge from './StatusBadge.jsx';
 
-export default function WeekCard({ w }) {
-  return (
-    <div className="card">
-      <div className="card-top">
-        <div className="weekno">
-          {w.n}
-          <small>WEEK</small>
-        </div>
-        <div className="card-body">
-          <div className="card-head">
-            <span className="dates">{w.dates}</span>
-            <StatusBadge status={w.status} />
-          </div>
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-          {w.components.length > 0 && (
-            <div className="components">
-              {w.components.map((c, i) => (
-                <span className="chip" key={i}>
-                  <span className="dot" style={{ background: c.color }} />
+function extractDishName(technique) {
+  if (!technique) return null;
+  const dash = technique.indexOf('—');
+  if (dash > 0 && dash < 80) return technique.slice(0, dash).trim();
+  const period = technique.indexOf('.');
+  if (period > 0 && period < 80) return technique.slice(0, period).trim();
+  return technique.slice(0, 60).trim();
+}
+
+function parseCost(str) {
+  if (!str) return null;
+  const m = str.match(/\$?([\d.]+)/);
+  return m ? parseFloat(m[1]) : null;
+}
+
+function categorizeComponents(components) {
+  const cats = { protein: [], veg: [], carb: [], other: [] };
+  for (const c of components) {
+    const lo = c.label.toLowerCase();
+    const carbWords = ['rice', 'noodle', 'pasta', 'rotini', 'udon', 'risotto', 'potato', 'fries', 'bread', 'tortilla', 'wrap', 'bun'];
+    const vegWords = ['spinach', 'cabbage', 'lettuce', 'cucumber', 'okra', 'cilantro', 'carrot', 'broccoli', 'corn', 'bok choy', 'bean sprout', 'tomato', 'onion', 'pepper', 'celery', 'zucchini', 'mushroom', 'kimchi', 'coleslaw', 'salad', 'green', 'veggie', 'pickled'];
+    const proteinWords = ['chicken', 'drumstick', 'thigh', 'breast', 'wing', 'pork', 'beef', 'steak', 'fish', 'salmon', 'tilapia', 'sardine', 'shrimp', 'egg', 'spam', 'bacon', 'sausage', 'char siu', 'teriyaki', 'katsu', 'meatball', 'patty', 'luncheon'];
+    if (proteinWords.some(w => lo.includes(w))) cats.protein.push(c);
+    else if (carbWords.some(w => lo.includes(w))) cats.carb.push(c);
+    else if (vegWords.some(w => lo.includes(w))) cats.veg.push(c);
+    else cats.other.push(c);
+  }
+  return cats;
+}
+
+function parseBreakdownLines(breakdown) {
+  if (!breakdown) return [];
+  return breakdown.split('·').map(s => {
+    const t = s.trim();
+    const m = t.match(/^(.+?)\s+(\$[\d.,~]+(?:\s*\(.*?\))?)$/);
+    if (m) return { item: m[1].trim(), price: m[2].trim() };
+    const m2 = t.match(/(\$[\d.,~]+)/);
+    if (m2) {
+      const idx = t.indexOf(m2[1]);
+      return { item: t.slice(0, idx).trim(), price: m2[1] };
+    }
+    return { item: t, price: '' };
+  }).filter(l => l.item);
+}
+
+export default function WeekCard({ w }) {
+  const cardRef = useRef(null);
+  const lidRef = useRef(null);
+  const perBoxNumRef = useRef(null);
+  const totalNumRef = useRef(null);
+  const [receiptOpen, setReceiptOpen] = useState(false);
+  const receiptRef = useRef(null);
+
+  const dishName = extractDishName(w.technique);
+  const cats = categorizeComponents(w.components);
+  const perBoxVal = parseCost(w.perBox);
+  const totalVal = parseCost(w.total);
+  const receiptLines = parseBreakdownLines(w.breakdown);
+
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add(
+      {
+        motion: '(prefers-reduced-motion: no-preference)',
+        reduce: '(prefers-reduced-motion: reduce)',
+      },
+      (ctx) => {
+        const { reduce } = ctx.conditions;
+        if (reduce) {
+          gsap.set(lidRef.current, { xPercent: 100, autoAlpha: 0 });
+          return;
+        }
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: cardRef.current,
+            start: 'top 80%',
+            toggleActions: 'play none none none',
+            once: true,
+          },
+        });
+
+        tl.fromTo(
+          lidRef.current,
+          { xPercent: 0, autoAlpha: 1 },
+          { xPercent: 105, autoAlpha: 0, duration: 0.5, ease: 'power2.inOut' }
+        );
+
+        const cells = cardRef.current.querySelectorAll('.bento-cell');
+        if (cells.length) {
+          tl.fromTo(
+            cells,
+            { autoAlpha: 0, scale: 0.85 },
+            { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'power2.out', stagger: 0.08 },
+            '-=0.15'
+          );
+        }
+
+        if (perBoxNumRef.current && perBoxVal) {
+          const el = perBoxNumRef.current;
+          tl.fromTo(
+            { v: 0 },
+            { v: perBoxVal, duration: 0.6, ease: 'power1.out', onUpdate() { el.textContent = '$' + this.targets()[0].v.toFixed(2); } },
+            '-=0.2'
+          );
+        }
+        if (totalNumRef.current && totalVal) {
+          const el = totalNumRef.current;
+          tl.fromTo(
+            { v: 0 },
+            { v: totalVal, duration: 0.6, ease: 'power1.out', onUpdate() { el.textContent = '$' + this.targets()[0].v.toFixed(2); } },
+            '<'
+          );
+        }
+      }
+    );
+  }, { scope: cardRef });
+
+  function toggleReceipt() {
+    setReceiptOpen(prev => {
+      const next = !prev;
+      requestAnimationFrame(() => {
+        if (!receiptRef.current) return;
+        const mm = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (mm.matches) return;
+
+        if (next) {
+          const lines = receiptRef.current.querySelectorAll('.receipt-line');
+          gsap.fromTo(receiptRef.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, ease: 'power1.out' });
+          if (lines.length) {
+            gsap.fromTo(lines, { autoAlpha: 0, y: -6 }, { autoAlpha: 1, y: 0, duration: 0.15, ease: 'power1.out', stagger: { each: 0.03, from: 'start' } });
+          }
+        }
+      });
+      return next;
+    });
+  }
+
+  const perBoxDisplay = w.perBox ? w.perBox.replace(/ \/ .*/, '').replace('~', '') : null;
+  const hasReceipt = receiptLines.length > 0 || w.total || w.perBox;
+
+  return (
+    <article className="bento-card" ref={cardRef}>
+      <div className="bento-meta">
+        <span className="bento-week">Week {w.n}</span>
+        <span className="bento-dates">{w.dates}</span>
+        <StatusBadge status={w.status} />
+      </div>
+
+      {dishName && <h3 className="bento-dish">{dishName}</h3>}
+
+      <div className="bento-box">
+        <div className="bento-lid" ref={lidRef}>
+          <span className="lid-label">Week {w.n}</span>
+        </div>
+
+        <div className="bento-photo-cell">
+          {w.img ? (
+            <img className="bento-photo" src={w.img} alt={`Week ${w.n}`} loading="lazy" />
+          ) : (
+            <div className="bento-no-photo">No photo yet</div>
+          )}
+        </div>
+
+        <div className="bento-compartments">
+          <div className="bento-cell cell-protein">
+            <div className="cell-label">Protein</div>
+            <div className="cell-items">
+              {cats.protein.map((c, i) => (
+                <span key={i} className="cell-item">
+                  <span className="cell-dot" style={{ background: c.color }} />
+                  {c.label}
+                </span>
+              ))}
+              {cats.other.map((c, i) => (
+                <span key={`o${i}`} className="cell-item">
+                  <span className="cell-dot" style={{ background: c.color }} />
                   {c.label}
                 </span>
               ))}
             </div>
-          )}
+          </div>
 
-          {w.technique && (
-            <div className="tech">
-              <b>Technique</b>
-              {w.technique}
-              {w.recipe && (
-                <Link className="recipelink" to={w.recipe}>
-                  View full recipe →
-                </Link>
-              )}
+          <div className="bento-cell cell-veg">
+            <div className="cell-label">Veg</div>
+            <div className="cell-items">
+              {cats.veg.map((c, i) => (
+                <span key={i} className="cell-item">
+                  <span className="cell-dot" style={{ background: c.color }} />
+                  {c.label}
+                </span>
+              ))}
+              {cats.veg.length === 0 && <span className="cell-empty">—</span>}
             </div>
-          )}
+          </div>
 
-          {(w.breakdown || w.total) && (
-            <div className="cost">
-              {w.breakdown && <div className="breakdown">{w.breakdown}</div>}
-              {w.total && (
-                <div className="total">
-                  {w.total} <small>{w.perBox}</small>
-                </div>
-              )}
+          <div className="bento-cell cell-carb">
+            <div className="cell-label">Carb</div>
+            <div className="cell-items">
+              {cats.carb.map((c, i) => (
+                <span key={i} className="cell-item">
+                  <span className="cell-dot" style={{ background: c.color }} />
+                  {c.label}
+                </span>
+              ))}
+              {cats.carb.length === 0 && <span className="cell-empty">—</span>}
             </div>
-          )}
+          </div>
 
-          {w.photo === true && <div className="photo yes">✓ Photo confirmed</div>}
-          {w.photo === false && <div className="photo no">✗ No photo yet — provisional until cooked</div>}
-
-          {w.img && (
-            <img className="mealphoto" src={w.img} alt={`Week ${w.n} meal prep`} loading="lazy" />
-          )}
+          <button
+            type="button"
+            className={`bento-cell cell-cost${receiptOpen ? ' open' : ''}`}
+            onClick={hasReceipt ? toggleReceipt : undefined}
+            aria-expanded={receiptOpen}
+            aria-label={`Cost: ${perBoxDisplay || ''} per box. ${hasReceipt ? 'Tap for receipt.' : ''}`}
+          >
+            <div className="cell-label">Cost / box</div>
+            {perBoxDisplay && (
+              <div className="cost-value" ref={perBoxNumRef}>{perBoxDisplay}</div>
+            )}
+            {w.total && (
+              <div className="cost-total">
+                <span ref={totalNumRef}>{w.total}</span> total
+              </div>
+            )}
+            {hasReceipt && <div className="cost-tap-hint">{receiptOpen ? 'close' : 'receipt'}</div>}
+          </button>
         </div>
       </div>
-    </div>
+
+      {receiptOpen && (
+        <div className="receipt" ref={receiptRef}>
+          <div className="receipt-paper">
+            {receiptLines.map((line, i) => (
+              <div key={i} className="receipt-line receipt-item">
+                <span className="receipt-name">{line.item}</span>
+                <span className="receipt-dots" />
+                <span className="receipt-price">{line.price}</span>
+              </div>
+            ))}
+            {receiptLines.length > 0 && <div className="receipt-line receipt-rule" />}
+            {w.total && (
+              <div className="receipt-line receipt-total-line">
+                <span>TOTAL</span>
+                <span>{w.total}</span>
+              </div>
+            )}
+            {w.perBox && (
+              <div className="receipt-line receipt-stamp">
+                {w.perBox.replace('~', '')}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {w.technique && (
+        <div className="bento-method">
+          <p>{w.technique}</p>
+          {w.recipe && (
+            <Link className="bento-recipe-link" to={w.recipe}>
+              Full recipe
+            </Link>
+          )}
+        </div>
+      )}
+
+      {w.photo === true && <div className="bento-confirmed">Photo confirmed</div>}
+      {w.photo === false && <div className="bento-pending">Awaiting photo</div>}
+    </article>
   );
 }
