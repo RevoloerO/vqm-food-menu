@@ -252,4 +252,25 @@ export const weeks = [
     photo: true,
     img: 'images/week12.png',
   },
+  {
+    n: 24,
+    proteins: ['Chicken', 'Egg'],
+    dates: 'Dec 14 – 18, 2026',
+    status: 'locked',
+    components: [
+      { label: 'Stouffer’s scalloped potatoes', color: '#d8c9a8' },
+      { label: 'Tyson chicken breast, cream sauce', color: 'var(--chili)' },
+      { label: 'Egg cream (12 eggs + milk)', color: 'var(--yolk)' },
+      { label: 'GV California veg', color: 'var(--scallion)' },
+      { label: 'Prego Roasted Garlic Parmesan Alfredo', color: '#d8742a' },
+    ],
+    technique:
+      'Gà trứng sốt kem (Chicken Alfredo Egg Scramble) — microwave the scalloped potatoes 10 min and the veg 5 min. Dice the chicken and stir-fry it half done. Cook 2 batches, each with 6 eggs, 1 cup milk and a little salt and sugar; stir 1–2 min, add the chicken, half the potatoes, 3 spoons Prego and half the veg, then stir and skim until it boils. No rice, no soy-marinated eggs this week. 6 meals. ~80g protein/box.',
+    breakdown:
+      'chicken $8.40 ($2.26/lb on discount) · eggs $1.97 · Stouffer’s potatoes $4.86 · GV California veg $1.16 · Prego ~$0.50 (est.) · milk ~$0.45 (est.)',
+    total: '~$17.34',
+    perBox: '~$2.89 / portion × 6',
+    photo: true,
+    img: 'images/week24.jpeg',
+  },
 ];
