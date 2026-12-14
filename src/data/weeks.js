@@ -253,6 +253,226 @@ export const weeks = [
     img: 'images/week12.png',
   },
   {
+    n: 13,
+    proteins: ['Chicken', 'Egg'],
+    dates: 'Sep 14 – Oct 2, 2026',
+    status: 'locked',
+    components: [
+      { label: 'White rice', color: '#d8c9a8' },
+      { label: 'Fried chicken gizzard', color: 'var(--chili)' },
+      { label: 'Cheddar bratwurst', color: '#d8742a' },
+      { label: 'Fried okra', color: 'var(--scallion)' },
+      { label: 'Stir-fried bell pepper (red / orange / yellow)', color: '#d8742a' },
+      { label: 'Soy-marinated egg ×3/box', color: 'var(--yolk)' },
+    ],
+    technique:
+      'Fried chicken gizzard — first offal week in the rotation. Gizzards boiled with salt and vinegar first to tenderize, then dipped in egg and dredged in flour and fried. Okra battered and fried; red, orange and yellow bell peppers stir-fried and laid over the top. Cheddar bratwurst in every box. Extra-large eggs reserved for the soy-marinated eggs (18 = 3/box × 6), large eggs used for the batter. 6 portions — 5 weekday boxes + Sunday. CAUTION — fried batter softens in the fridge; expect soft crust by midweek. Peppers sitting on the fried pieces speed that up — next fried week, pack them on the rice side.',
+    breakdown:
+      'chicken gizzards ×2 $5.78 (Tyson trays) · cheddar bratwurst $2.60 (Marketside, 5 links) · eggs XL $2.76 (18ct, all 18 for soy eggs) · eggs large $1.24 (9 of 18 for batter, $2.47 pack, 9 carry over) · bell peppers ×3 $2.97 · GV cut okra $1.54 · rice, flour, oil pantry/unpriced',
+    total: '$16.89',
+    perBox: '$2.82 / portion × 6',
+    photo: true,
+    img: 'images/week13.png',
+  },
+  {
+    n: 14,
+    proteins: ['Chicken', 'Egg'],
+    dates: 'Oct 5 – 9, 2026',
+    status: 'locked',
+    components: [
+      { label: 'Gà kho gừng (braised drumstick)', color: 'var(--chili)' },
+      { label: 'Spinach + spring mix salad', color: 'var(--scallion)' },
+      { label: 'Soy-marinated egg ×3/box', color: 'var(--yolk)' },
+    ],
+    technique:
+      'Gà kho gừng — ginger-braised drumsticks served with a raw spinach + spring mix salad. Braising sauce packed separately and added after microwaving, so the greens held all 5 days. NO RICE — second no-carb week after the W11 cut week; fatigue midweek, noodles needed for Wednesday dinner. Ginger is a dislike (cough), not an allergy — dish passed but is not a preferred repeat. If it returns, serve over rice.',
+    breakdown:
+      'drumsticks $7.45 · spinach + spring mix $3.98 · eggs XL $2.76 (18ct, 15 used at 3/box) · ginger $1.55 · braising sauce pantry/unpriced',
+    total: '$15.74',
+    perBox: '$3.15 / portion × 5',
+    photo: true,
+    img: 'images/week14.png',
+  },
+  {
+    n: 15,
+    proteins: ['Beef', 'Egg'],
+    dates: 'Oct 12 – 16, 2026',
+    status: 'locked',
+    components: [
+      { label: 'White rice', color: '#d8c9a8' },
+      { label: 'Hambagu (80/20 beef patty)', color: 'var(--chili)' },
+      { label: 'Garlic-onion gravy + mushroom', color: 'var(--soy)' },
+      { label: 'Soy-marinated egg ×3/box', color: 'var(--yolk)' },
+    ],
+    technique:
+      'Hambagu — ground beef marinated with minced onion, a little flour, pepper, a pinch of sugar and salt; patties pan-seared in pork fat and set aside. Same pan: minced garlic and onion sweated soft, then water, a pinch of sugar, salt, cornstarch and 1 spoon condensed milk; patties returned and simmered until done. Sugar ~2g/box total — passes. Gravy thick enough to sit on the rice without migrating. Protein ~57g/box (beef ~36g + eggs ~21g). WEAK POINT — no standalone non-starchy vegetable; only onion and mushroom inside the gravy.',
+    breakdown:
+      'ground beef 80/20 2.25 lb $9.50 · eggs XL $2.76 (18ct) · mushrooms $2.00 · onion $1.07 · pork fat, condensed milk, cornstarch, rice pantry/unpriced',
+    total: '$15.33',
+    perBox: '$3.07 / portion × 5',
+    photo: true,
+    img: 'images/week15.png',
+  },
+  {
+    n: 16,
+    proteins: ['Pork', 'Egg'],
+    dates: 'Oct 19 – 23, 2026',
+    status: 'locked',
+    components: [
+      { label: 'White rice', color: '#d8c9a8' },
+      { label: 'Pork chop (sườn)', color: 'var(--chili)' },
+      { label: 'Fried egg ×2/box', color: 'var(--yolk)' },
+      { label: 'Raw cucumber', color: 'var(--scallion)' },
+    ],
+    technique:
+      'Cơm sườn trứng kiểu Việt Nam — pork chop with fried egg over rice, raw cucumber as the vegetable. Cheapest week since W2. CAUTION — sliced raw cucumber weeps at the cut edges by day 4–5; slice the Thursday/Friday portions fresh midweek. NO soy-marinated eggs this week — 2 fried eggs/box replaced them; the remaining 8 eggs were eaten over the weekend, outside the boxes. PROTEIN — pack bought on discount at $2–3/lb (cook’s recollection, likely $2.20–2.60), so $6.36 is ~2.1–3.2 lb. That gives ~38–71g/box from pork (low end if bone-in) + ~13g from 2 eggs = ~50–85g. Well over the 35–40g target at either end.',
+    breakdown:
+      'pork chops $6.36 · eggs XL $1.53 (10 of 18 for fried eggs, 8 eaten on the weekend) · cucumber $0.99 · rice, marinade pantry/unpriced',
+    total: '$8.88',
+    perBox: '$1.78 / portion × 5',
+    photo: true,
+    img: 'images/week16.png',
+  },
+  {
+    n: 17,
+    proteins: ['Chicken'],
+    dates: 'Oct 26 – 30, 2026',
+    status: 'locked',
+    components: [
+      { label: 'White rice', color: '#d8c9a8' },
+      { label: 'Fried drumstick, sốt bơ tỏi', color: 'var(--chili)' },
+      { label: 'California mix (broccoli / cauliflower / carrot)', color: 'var(--scallion)' },
+    ],
+    technique:
+      'Gà chiên sốt bơ tỏi — first garlic-butter sauce week. Drumsticks scored, dredged in a flour + cornstarch mix and deep-fried. Garlic butter sauce built separately, used to coat the vegetables first, then everything tossed together so the sauce clings as a coating rather than pooling — no rice migration in the photo. Unsalted butter by choice so salt stays controlled. 5.5 portions from half the 10 lb bag; NO soy-marinated eggs this week. Protein still ~55g/box from the chicken alone. CAUTION — fried crust sitting in butter sauce softens by day 2–3. Next time: raise the cornstarch ratio and double-fry, or sauce only the veg. Add broccoli at the very end — some went olive in the photo.',
+    breakdown:
+      'drumsticks $4.92 (half of $9.84 Tyson 10 lb bag, half carries over) · GV California mix ×2 $2.32 · Challenge unsalted butter $0.96 (1 of 4 sticks, $3.84 pack) · GV minced garlic (32 oz $5.47 jar, multi-week) · rice, flour, cornstarch, oil pantry/unpriced · bananas $0.86 (separate)',
+    total: '$8.20',
+    perBox: '$1.49 / portion × 5.5',
+    photo: true,
+    img: 'images/week17.png',
+  },
+  {
+    n: 18,
+    proteins: ['Pork', 'Egg'],
+    dates: 'Nov 2 – 6, 2026',
+    status: 'locked',
+    components: [
+      { label: 'Omachi instant noodle', color: '#d8c9a8' },
+      { label: 'Heo xào sốt mắm tỏi (pork loin)', color: 'var(--chili)' },
+      { label: 'Mixed veg (corn / peas / carrot / green bean)', color: 'var(--scallion)' },
+      { label: 'Soy-marinated egg ×3/box', color: 'var(--yolk)' },
+    ],
+    technique:
+      'Heo xào sốt mắm tỏi — half a boneless pork loin, slab-cut then thin-sliced, stir-fried in pork fat until cooked and removed. Garlic fried golden in the same pan, combination sauce of fish sauce + sugar + pepper mixed in, pork returned for 5–7 min, then vegetables added on low heat. Omachi at 1.5 packs/meal — third Omachi week. Soy-marinated eggs back at 3/box. 6 portions. CAUTIONS — (1) Omachi is pre-fried and keeps absorbing moisture: expect soft, clumped noodles by day 3–4; rice holds better and costs less. (2) Mixed veg is mostly corn + peas — the vegetable slot ran starchy this week; California mix or green beans fix it. (3) Lean loin dries with a long simmer — cut the return-to-pan time to 1–2 min. (4) Sugar in the sauce — keep to the minimum that balances the fish sauce.',
+    breakdown:
+      'pork loin $3.77 (half of $7.53 Smithfield center cut, half carries over) · Birds Eye Steamfresh mixed veg ×2 $2.00 · eggs $2.47 (18ct, exactly 3/box × 6) · Omachi noodle ~$7.47 (9 packs @ $0.83, W10 rate) · garlic, fish sauce, sugar, pork fat pantry/unpriced',
+    total: '~$15.71',
+    perBox: '$2.62 / portion × 6',
+    photo: true,
+    img: 'images/week18.png',
+  },
+  {
+    n: 19,
+    proteins: ['Chicken', 'Egg'],
+    dates: 'Nov 9 – 13, 2026',
+    status: 'locked',
+    components: [
+      { label: 'Omachi instant noodle', color: '#d8c9a8' },
+      { label: 'Teriyaki drumstick', color: 'var(--chili)' },
+      { label: 'Raw cucumber', color: 'var(--scallion)' },
+      { label: 'Soy-marinated egg ×3/box', color: 'var(--yolk)' },
+    ],
+    technique:
+      'Teriyaki drumstick — second half of the W17 Tyson 10 lb bag. Drumsticks boiled first, then stir-fried in Kikkoman Roasted Garlic Teriyaki sauce to glaze. Omachi at 1.5 packs/meal — fourth Omachi week. Raw cucumber chunks as the vegetable (a true non-starchy veg, an improvement on W18). Soy-marinated eggs 3/box. 6 portions. Sauce pooled on the chicken side, not the noodles. CAUTIONS — (1) Omachi softens and clumps by day 3–4. (2) Sodium stacks: Omachi seasoning + teriyaki + soy eggs. (3) Bottled teriyaki is sweetened — the week’s main sugar source; amount used not recorded. (4) Cut cucumber weeps by day 4–5.',
+    breakdown:
+      'drumsticks $4.92 (2nd half of $9.84 Tyson 10 lb bag, from W17) · Omachi noodle ~$7.47 (9 packs @ $0.83, W10 rate) · eggs $2.47 (18ct, exactly 3/box × 6) · Kikkoman teriyaki $1.59 · cucumber $0.76 · salt pantry · bananas $1.22 (separate)',
+    total: '~$17.21',
+    perBox: '$2.87 / portion × 6',
+    photo: true,
+    img: 'images/week19.jpg',
+  },
+  {
+    n: 20,
+    proteins: ['Pork', 'Egg'],
+    dates: 'Nov 16 – 20, 2026',
+    status: 'locked',
+    components: [
+      { label: 'White rice', color: '#d8c9a8' },
+      { label: 'Tonkatsu pork loin', color: 'var(--chili)' },
+      { label: 'Sardines in tomato sauce', color: '#d8742a' },
+      { label: 'Shredded raw cabbage', color: 'var(--scallion)' },
+      { label: 'Soy-marinated egg ×3/box', color: 'var(--yolk)' },
+    ],
+    technique:
+      'Tonkatsu — second half of the W18 Smithfield pork loin. Pork soft-boiled, coated in GV pork seasoned coating mix, then fried. Served over rice with half a head of raw shredded cabbage; tonkatsu sauce packed separately per meal and added at eating time. Iberia sardines in tomato sauce in every box (on the receipt, not in the cook’s description). Soy-marinated eggs 3/box. 6 portions. NOTES — (1) Sardines are redundant protein: pork + 3 XL eggs already clear 35–40g; sardines are $7.56, 32% of the week (same pattern as the W13 bratwurst). (2) Raw cabbage is the best-holding veg so far, but the sardine tomato sauce on it draws water by day 3–4. (3) Fried crust softens in the fridge by midweek even with sauce kept separate. (4) Sodium stacks: tonkatsu sauce + sardines + coating mix + soy eggs.',
+    breakdown:
+      'pork loin $3.77 (2nd half of $7.53 Smithfield, from W18) · Iberia sardines ×3 $7.56 · Ocean’s Halo tonkatsu sauce $4.98 (whole bottle counted; leftover not recorded) · eggs XL $2.76 (18ct, exactly 3/box × 6) · organic green cabbage $2.46 (half of $4.91) · GV pork coating mix $1.88 · rice, oil pantry/unpriced',
+    total: '$23.41',
+    perBox: '$3.90 / portion × 6',
+    photo: true,
+    img: 'images/week20.jpg',
+  },
+  {
+    n: 21,
+    proteins: ['Chicken', 'Egg'],
+    dates: 'Nov 23 – 27, 2026',
+    status: 'locked',
+    components: [
+      { label: 'Drumstick in tomato root-veg sauce', color: 'var(--chili)' },
+      { label: 'Root blend (beet / carrot / parsnip / sweet potato)', color: '#d8742a' },
+      { label: 'Stir-fried cabbage', color: 'var(--scallion)' },
+      { label: 'Soy-marinated egg ×3/box', color: 'var(--yolk)' },
+    ],
+    technique:
+      'Chicken drumsticks stir-fried with garlic powder and onion powder, then simmered in a sauce of tomato sauce, frozen root blend, salt and sugar. Served with the second half of the W20 cabbage. Soy-marinated eggs 3/box. 6 portions. NO RICE OR NOODLE — third no-carb-base week (after W11 and W14; W14 caused midweek fatigue). The root blend’s sweet potato and parsnip add some starch, but 20 oz across 6 boxes is ~3.3 oz each, not a carb base. Sugar added to a tomato sauce — keep to the minimum that balances the acidity.',
+    breakdown:
+      'Tyson drumsticks family pack $6.90 · eggs $2.47 (18ct, exactly 3/box × 6) · GV frozen root blend 20 oz $2.72 · cabbage $2.46 (2nd half from W20) · tomato sauce, garlic/onion powder, salt, sugar pantry/unpriced',
+    total: '$14.55',
+    perBox: '$2.43 / portion × 6',
+    photo: true,
+    img: 'images/week21.jpg',
+  },
+  {
+    n: 22,
+    proteins: ['Beef', 'Egg'],
+    dates: 'Nov 30 – Dec 4, 2026',
+    status: 'locked',
+    components: [
+      { label: 'White rice ×3 / Omachi noodle ×2', color: '#d8c9a8' },
+      { label: 'Deconstructed beef arayes (spiced ground beef)', color: 'var(--chili)' },
+      { label: 'Okra + onion + cilantro', color: 'var(--scallion)' },
+      { label: 'Soy-marinated egg ×3/box', color: 'var(--yolk)' },
+    ],
+    technique:
+      'Deconstructed beef arayes — the parked arayes dish, built as planned: the pita dropped and the spiced beef served over a carb base instead, so it holds 5 days. Ground beef browned with onion, garlic, 2 tsp paprika, sugar, salt and pepper; a big handful of chopped cilantro and okra stirred in at the end. Hybrid carb week like W3: 3 rice boxes + 2 Omachi boxes. Soy-marinated eggs 3/box. 5.5 portions. Dry stir-fry with no loose sauce, so no migration into the rice. Okra added at the end keeps its shape; cilantro will darken by day 3–4.',
+    breakdown:
+      '80/20 ground beef chuck 2.25 lb $11.20 · eggs ~$2.47 (18ct, price not on the receipt screenshot, est.) · Omachi ~$2.49 (3 packs @ $0.83 for 2 boxes) · GV cut okra 12 oz $1.72 · white onion $1.23 · cilantro $0.97 · rice, paprika, garlic, sugar pantry/unpriced. PROTEIN — 2.25 lb beef ≈ 175g / 5.5 ≈ 32g/box + ~18g eggs ≈ 50g.',
+    total: '~$20.08',
+    perBox: '$3.65 / portion × 5.5',
+    photo: true,
+    img: 'images/week22.jpg',
+  },
+  {
+    n: 23,
+    proteins: ['Chicken', 'Egg'],
+    dates: 'Dec 7 – 11, 2026',
+    status: 'locked',
+    components: [
+      { label: 'Asparagus asiago risotto + udon, cheese sauce', color: '#d8c9a8' },
+      { label: 'Shredded chicken tender + gizzard stir-fry', color: 'var(--chili)' },
+      { label: 'Soy-marinated egg ×3/box', color: 'var(--yolk)' },
+    ],
+    technique:
+      'Chicken tenders and gizzards boiled first; tenders shredded and stir-fried with garlic, gizzards added, then a sauce combo of teriyaki, lemon juice, salt, pepper and sugar cooked down until blended. Carb side: frozen asparagus asiago risotto cooked in the pan with water, cornstarch and mozzarella, then cooked udon folded in — first cheese-sauce carb in the rotation. Soy-marinated eggs 3/box. 5 portions. NOTES — (1) No real vegetable: only a few asparagus pieces from the risotto bag — the non-starchy veg slot is empty this week. (2) Two starches stacked (risotto rice + udon). (3) Protein far over target (~70–80g/box from tenders + gizzards, ~90g with eggs) — one of the two meats is redundant. (4) Cornstarch-thickened cheese sauce firms up cold; add a splash of water before microwaving.',
+    breakdown:
+      'chicken breast tenderloins $7.46 · Tyson chicken gizzards $3.49 · bettergoods asparagus asiago risotto 16 oz $4.74 · eggs $2.92 (18ct, 15 used at 3/box, 3 over) · udon, mozzarella, teriyaki (W19 bottle), lemon juice, garlic, cornstarch pantry/unpriced',
+    total: '$18.61',
+    perBox: '$3.72 / portion × 5',
+    photo: true,
+    img: 'images/week23.jpg',
+  },
+  {
     n: 24,
     proteins: ['Chicken', 'Egg'],
     dates: 'Dec 14 – 18, 2026',
