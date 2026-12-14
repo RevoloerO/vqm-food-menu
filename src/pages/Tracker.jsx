@@ -7,6 +7,7 @@ const PROTEIN_ORDER = ['Chicken', 'Beef', 'Pork', 'Sausage', 'Fish', 'Shrimp', '
 
 export default function Tracker() {
   const [selected, setSelected] = useState([]);
+  const [aboutOpen, setAboutOpen] = useState(false);
 
   const locked = weeks.filter((w) => w.status === 'locked').length;
   const pct = Math.round((locked / PLACEMENT_TOTAL_WEEKS) * 100);
@@ -36,98 +37,97 @@ export default function Tracker() {
   return (
     <div className="wrap">
       <header className="hero">
-        <div className="eyebrow">Claxton Placement · Meal Log</div>
+        <div className="hero-eyebrow">Claxton Placement</div>
         <h1>
-          One week,
-          <br />
-          one new <em>technique.</em>
+          One week, one new <em>technique.</em>
         </h1>
         <p className="sub">
-          A cooking log built to run the length of the placement. Each week keeps the skeleton — noodle,
-          spinach, egg, protein — and adds one skill. Nothing counts until the photo proves it was cooked.
+          A cooking log built to run the length of the placement. Each week keeps the skeleton
+          and adds one skill. Nothing counts until the photo proves it was cooked.
         </p>
-        <div className="meterRow">
-          <div className="meter">
-            <div className="num">{locked}</div>
-            <div className="lbl">Weeks Locked</div>
+        <div className="stats-row">
+          <div className="stat">
+            <span className="stat-num">{locked}</span>
+            <span className="stat-label">weeks locked</span>
           </div>
-          <div className="meter">
-            <div className="num">{PLACEMENT_TOTAL_WEEKS}</div>
-            <div className="lbl">Weeks In Placement</div>
-          </div>
-          <div className="meter">
-            <div className="num">{pct}%</div>
-            <div className="lbl">Logged</div>
+          <div className="stat">
+            <span className="stat-num">{pct}%</span>
+            <span className="stat-label">of {PLACEMENT_TOTAL_WEEKS} weeks</span>
           </div>
         </div>
-        <div className="progress">
-          <div className="fill" style={{ width: `${pct}%` }} />
-          <div className="ghost" />
+        <div className="progress-wrap">
+          <div className="progress">
+            <div className="fill" style={{ width: `${pct}%` }} />
+          </div>
         </div>
-      </header>
 
-      <div className="rules">
-        <div className="rule">
-          <span className="k">METHOD</span>
-          <span className="v">
-            Noodle is mixed and sauced. Vegetables go in the same box but stay plain-boiled — they only
-            marry the noodle at the microwave.
-          </span>
-        </div>
-        <div className="rule">
-          <span className="k">WHY</span>
-          <span className="v">
-            Pre-saucing the veg softens it and kills freshness by Friday. Keeping it dry holds it firm all
-            week.
-          </span>
-        </div>
-        <div className="rule">
-          <span className="k">LOCK</span>
-          <span className="v">
-            A week is confirmed only after a photo of what was actually cooked. No photo, no lock.
-          </span>
-        </div>
-        <div className="rule">
-          <span className="k">PACE</span>
-          <span className="v">
-            One new protein or technique per week. Cheap, familiar base; the skill is what changes.
-          </span>
-        </div>
-      </div>
+        <button
+          type="button"
+          className="about-toggle"
+          onClick={() => setAboutOpen(!aboutOpen)}
+        >
+          {aboutOpen ? 'Hide rules' : 'About this log'}
+        </button>
+
+        {aboutOpen && (
+          <div className="about-body">
+            <dl>
+              <dt>Method</dt>
+              <dd>
+                Noodle is mixed and sauced. Vegetables stay plain-boiled — they only
+                marry the noodle at the microwave.
+              </dd>
+              <dt>Why</dt>
+              <dd>
+                Pre-saucing the veg softens it and kills freshness by Friday. Keeping it
+                dry holds it firm all week.
+              </dd>
+              <dt>Lock</dt>
+              <dd>
+                A week is confirmed only after a photo of what was actually cooked. No
+                photo, no lock.
+              </dd>
+              <dt>Pace</dt>
+              <dd>
+                One new protein or technique per week. Cheap, familiar base; the skill is
+                what changes.
+              </dd>
+            </dl>
+          </div>
+        )}
+      </header>
 
       <div className="shead">
         <h2>The Log</h2>
-        <span className="note">5 boxes / week · Mon–Fri lunch</span>
+        <span className="note">5 boxes / week, Mon–Fri lunch</span>
       </div>
 
-      <div className="layout">
-        <ProteinFilter
-          options={options}
-          selected={selected}
-          onToggle={toggle}
-          onClear={() => setSelected([])}
-          shown={visible.length}
-          total={weeks.length}
-        />
+      <ProteinFilter
+        options={options}
+        selected={selected}
+        onToggle={toggle}
+        onClear={() => setSelected([])}
+        shown={visible.length}
+        total={weeks.length}
+      />
 
-        <div className="logmain">
-          {visible.map((w) => (
-            <WeekCard key={w.n} w={w} />
-          ))}
+      <div className="logmain">
+        {visible.map((w) => (
+          <WeekCard key={w.n} w={w} />
+        ))}
 
-          {visible.length === 0 && (
-            <div className="empty">No weeks match that protein yet.</div>
-          )}
-        </div>
+        {visible.length === 0 && (
+          <div className="empty">No weeks match that protein.</div>
+        )}
       </div>
 
       <div className="foot">
-        NOODLE — Shirakiku Japanese-Style Udon · 1kg / 10 bundles · ~$0.55–0.83 per bundle (brought from
-        home)
+        Noodle — Shirakiku Japanese-Style Udon, 1kg / 10 bundles, ~$0.55–0.83 per bundle
+        (brought from home).
         <br />
-        EGGS — 18-pack ~$2.43 (~$0.135 ea) · CARROT ~$1.32/pack · SPINACH ~$1.97/pack (half per week)
+        Eggs — 18-pack ~$2.43 (~$0.135 ea). Carrot ~$1.32/pack. Spinach ~$1.97/pack (half per week).
         <br />
-        SOY-MARINATED EGG — standing side dish, present every week, so it carries no protein tag. The Egg
+        Soy-marinated egg is a standing side dish and carries no protein tag. The Egg
         filter marks only weeks where egg is cooked into the meal itself.
       </div>
     </div>
