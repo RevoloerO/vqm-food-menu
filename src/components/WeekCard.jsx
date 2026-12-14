@@ -84,7 +84,7 @@ export default function WeekCard({ w }) {
           scrollTrigger: {
             trigger: cardRef.current,
             start: 'top 80%',
-            end: 'top 20%',
+            end: 'bottom top',
             toggleActions: 'play reverse play reverse',
           },
         });
