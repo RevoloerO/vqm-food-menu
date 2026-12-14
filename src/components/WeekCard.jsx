@@ -4,8 +4,14 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import StatusBadge from './StatusBadge.jsx';
+import bentoThemes from '../data/bentoThemes.json';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+function getTheme(weekNum) {
+  const idx = ((weekNum - 1) % 50);
+  return bentoThemes[idx];
+}
 
 function extractDishName(technique) {
   if (!technique) return null;
@@ -65,6 +71,22 @@ export default function WeekCard({ w }) {
   const perBoxVal = parseCost(w.perBox);
   const totalVal = parseCost(w.total);
   const receiptLines = parseBreakdownLines(w.breakdown);
+  const theme = getTheme(w.n);
+
+  const themeVars = {
+    '--bt-box': theme.box,
+    '--bt-box-ink': theme.boxInk,
+    '--bt-lid': theme.lid,
+    '--bt-lid-ink': theme.lidInk,
+    '--bt-protein-bg': theme.protein.bg,
+    '--bt-protein-ink': theme.protein.ink,
+    '--bt-veg-bg': theme.veg.bg,
+    '--bt-veg-ink': theme.veg.ink,
+    '--bt-carb-bg': theme.carb.bg,
+    '--bt-carb-ink': theme.carb.ink,
+    '--bt-cost-bg': theme.cost.bg,
+    '--bt-cost-ink': theme.cost.ink,
+  };
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -149,7 +171,7 @@ export default function WeekCard({ w }) {
   const hasReceipt = receiptLines.length > 0 || w.total || w.perBox;
 
   return (
-    <article className="bento-card" ref={cardRef}>
+    <article className="bento-card" ref={cardRef} style={themeVars}>
       <div className="bento-meta">
         <span className="bento-week">Week {w.n}</span>
         <span className="bento-dates">{w.dates}</span>

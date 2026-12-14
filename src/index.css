@@ -166,17 +166,17 @@ a { color: inherit; }
 /* The box itself */
 .bento-box {
   position: relative;
-  border: 2px solid var(--soy);
+  border: 2px solid var(--bt-box, var(--soy));
   border-radius: 8px;
   overflow: hidden;
-  background: var(--paper-2);
+  background: var(--bt-box, var(--paper-2));
 }
 
-/* Red lid overlay */
+/* Lid overlay */
 .bento-lid {
   position: absolute;
   inset: 0;
-  background: var(--chili);
+  background: var(--bt-lid, var(--chili));
   z-index: 2;
   display: flex;
   align-items: center;
@@ -187,14 +187,15 @@ a { color: inherit; }
   font-family: var(--display);
   font-weight: 900;
   font-size: 36px;
-  color: rgba(255,255,255,.25);
+  color: var(--bt-lid-ink, rgba(255,255,255,.25));
+  opacity: .25;
   letter-spacing: .02em;
   user-select: none;
 }
 
 /* Photo compartment */
 .bento-photo-cell {
-  border-bottom: 2px solid var(--soy);
+  border-bottom: 2px solid var(--bt-box, var(--soy));
 }
 .bento-photo {
   width: 100%;
@@ -227,26 +228,35 @@ a { color: inherit; }
 
 /* Divider walls between compartments */
 .cell-protein {
-  border-right: 2px solid var(--soy);
-  border-bottom: 2px solid var(--soy);
+  background: var(--bt-protein-bg);
+  color: var(--bt-protein-ink);
+  border-right: 2px solid var(--bt-box, var(--soy));
+  border-bottom: 2px solid var(--bt-box, var(--soy));
 }
 .cell-veg {
-  border-bottom: 2px solid var(--soy);
+  background: var(--bt-veg-bg);
+  color: var(--bt-veg-ink);
+  border-bottom: 2px solid var(--bt-box, var(--soy));
 }
 .cell-carb {
-  border-right: 2px solid var(--soy);
+  background: var(--bt-carb-bg);
+  color: var(--bt-carb-ink);
+  border-right: 2px solid var(--bt-box, var(--soy));
 }
 .cell-cost {
+  background: var(--bt-cost-bg);
+  color: var(--bt-cost-ink);
   cursor: pointer;
   transition: background .15s;
 }
-.cell-cost:hover { background: var(--paper); }
-.cell-cost.open { background: var(--paper); }
+.cell-cost:hover { opacity: .9; }
+.cell-cost.open { opacity: .9; }
 
 .cell-label {
   font-size: 11px;
   font-weight: 600;
-  color: var(--pencil);
+  color: inherit;
+  opacity: .7;
   margin-bottom: 6px;
   letter-spacing: .03em;
 }
@@ -259,7 +269,7 @@ a { color: inherit; }
 .cell-item {
   font-size: 13px;
   line-height: 1.35;
-  color: var(--ink);
+  color: inherit;
   display: flex;
   align-items: flex-start;
   gap: 6px;
@@ -272,7 +282,8 @@ a { color: inherit; }
 }
 .cell-empty {
   font-size: 13px;
-  color: var(--pencil);
+  color: inherit;
+  opacity: .5;
 }
 
 /* Cost compartment */
@@ -280,17 +291,19 @@ a { color: inherit; }
   font-family: var(--display);
   font-weight: 700;
   font-size: 22px;
-  color: var(--chili);
+  color: inherit;
   line-height: 1;
   margin-bottom: 4px;
 }
 .cost-total {
   font-size: 12px;
-  color: var(--pencil);
+  color: inherit;
+  opacity: .7;
 }
 .cost-tap-hint {
   font-size: 11px;
-  color: var(--soy);
+  color: inherit;
+  opacity: .8;
   margin-top: 6px;
   font-weight: 600;
   text-decoration: underline;
@@ -450,9 +463,9 @@ a { color: inherit; }
   .stats-row { gap: 16px; }
   .stat-num { font-size: 24px; }
   .bento-compartments { grid-template-columns: 1fr; }
-  .cell-protein { border-right: none; border-bottom: 2px solid var(--soy); }
-  .cell-veg { border-bottom: 2px solid var(--soy); }
-  .cell-carb { border-right: none; border-bottom: 2px solid var(--soy); }
+  .cell-protein { border-right: none; border-bottom: 2px solid var(--bt-box, var(--soy)); }
+  .cell-veg { border-bottom: 2px solid var(--bt-box, var(--soy)); }
+  .cell-carb { border-right: none; border-bottom: 2px solid var(--bt-box, var(--soy)); }
   .cost-value { font-size: 20px; }
   .receipt-paper { padding: 12px 14px 16px; }
   .receipt-stamp { font-size: 14px; }
