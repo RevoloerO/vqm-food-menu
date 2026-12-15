@@ -172,6 +172,39 @@ a { color: inherit; }
   background: var(--bt-box, var(--paper-2));
 }
 
+/* Lid toggle button — corner triangle */
+.lid-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(-1px 1px 2px rgba(0,0,0,.25));
+}
+.lid-toggle svg {
+  width: 100%;
+  height: 100%;
+}
+.lid-toggle path {
+  fill: var(--bt-lid, var(--chili));
+  transition: opacity 0.15s ease;
+}
+.lid-toggle:hover path,
+.lid-toggle:focus-visible path {
+  filter: brightness(1.15);
+}
+.lid-toggle:focus-visible {
+  outline: 2px solid var(--chili);
+  outline-offset: -2px;
+  border-radius: 0 6px 0 0;
+}
+
 /* Lid overlay */
 .bento-lid {
   position: absolute;
@@ -473,7 +506,7 @@ a { color: inherit; }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .bento-lid { display: none; }
+  .bento-lid { visibility: hidden; }
   .bento-cell { opacity: 1 !important; transform: none !important; }
   .receipt-line { opacity: 1 !important; transform: none !important; }
   .receipt { opacity: 1 !important; }

@@ -65,6 +65,9 @@ export default function WeekCard({ w }) {
   const totalNumRef = useRef(null);
   const [receiptOpen, setReceiptOpen] = useState(false);
   const receiptRef = useRef(null);
+  const [lidOpen, setLidOpen] = useState(false);
+  const lidManualRef = useRef(false);
+  const scrollTriggerRef = useRef(null);
 
   const dishName = extractDishName(w.technique);
   const cats = categorizeComponents(w.components);
@@ -108,8 +111,14 @@ export default function WeekCard({ w }) {
             start: 'top 80%',
             end: 'bottom top',
             toggleActions: 'play reverse play reverse',
+            onToggle: (self) => {
+              if (lidManualRef.current) {
+                self.disable();
+              }
+            },
           },
         });
+        scrollTriggerRef.current = tl.scrollTrigger;
 
         tl.fromTo(
           lidRef.current,
@@ -151,6 +160,34 @@ export default function WeekCard({ w }) {
     );
   }, { scope: cardRef });
 
+  function toggleLid() {
+    const next = !lidOpen;
+    setLidOpen(next);
+    lidManualRef.current = true;
+    if (scrollTriggerRef.current) {
+      scrollTriggerRef.current.disable();
+    }
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cells = cardRef.current?.querySelectorAll('.bento-cell');
+    if (next) {
+      if (reduce) {
+        gsap.set(lidRef.current, { xPercent: 105, autoAlpha: 0 });
+        if (cells?.length) gsap.set(cells, { autoAlpha: 1, scale: 1 });
+      } else {
+        gsap.to(lidRef.current, { xPercent: 105, autoAlpha: 0, duration: 0.4, ease: 'power2.inOut' });
+        if (cells?.length) gsap.to(cells, { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'power2.out', stagger: 0.05 });
+      }
+    } else {
+      if (reduce) {
+        gsap.set(lidRef.current, { xPercent: 0, autoAlpha: 1 });
+        if (cells?.length) gsap.set(cells, { autoAlpha: 0, scale: 0.85 });
+      } else {
+        gsap.to(lidRef.current, { xPercent: 0, autoAlpha: 1, duration: 0.4, ease: 'power2.inOut' });
+        if (cells?.length) gsap.to(cells, { autoAlpha: 0, scale: 0.85, duration: 0.3, ease: 'power2.in' });
+      }
+    }
+  }
+
   function toggleReceipt() {
     setReceiptOpen(prev => {
       const next = !prev;
@@ -185,6 +222,17 @@ export default function WeekCard({ w }) {
       {dishName && <h3 className="bento-dish">{dishName}</h3>}
 
       <div className="bento-box">
+        <button
+          type="button"
+          className="lid-toggle"
+          onClick={toggleLid}
+          aria-label={lidOpen ? 'Close bento box lid' : 'Open bento box lid'}
+          aria-expanded={lidOpen}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={lidOpen ? 'M24 0 L24 24 L0 0 Z' : 'M24 0 L24 24 L0 0 Z'} />
+          </svg>
+        </button>
         <div className="bento-lid" ref={lidRef}>
           <span className="lid-label">Week {w.n}</span>
         </div>
