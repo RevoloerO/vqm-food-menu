@@ -129,17 +129,21 @@ export default function WeekCard({ w }) {
 
         if (perBoxNumRef.current && perBoxVal) {
           const el = perBoxNumRef.current;
+          const counter1 = { v: 0 };
           tl.fromTo(
+            counter1,
             { v: 0 },
-            { v: perBoxVal, duration: 0.6, ease: 'power1.out', onUpdate() { el.textContent = '$' + this.targets()[0].v.toFixed(2); } },
+            { v: perBoxVal, duration: 0.6, ease: 'power1.out', onUpdate() { el.textContent = '$' + counter1.v.toFixed(2); } },
             '-=0.2'
           );
         }
         if (totalNumRef.current && totalVal) {
           const el = totalNumRef.current;
+          const counter2 = { v: 0 };
           tl.fromTo(
+            counter2,
             { v: 0 },
-            { v: totalVal, duration: 0.6, ease: 'power1.out', onUpdate() { el.textContent = '$' + this.targets()[0].v.toFixed(2); } },
+            { v: totalVal, duration: 0.6, ease: 'power1.out', onUpdate() { el.textContent = '$' + counter2.v.toFixed(2); } },
             '<'
           );
         }
