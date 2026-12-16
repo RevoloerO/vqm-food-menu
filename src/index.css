@@ -192,7 +192,7 @@ a { color: inherit; }
   height: 100%;
 }
 .lid-toggle path {
-  fill: var(--bt-lid, var(--chili));
+  fill: var(--bt-lid-solid, var(--chili));
   transition: opacity 0.15s ease;
 }
 .lid-toggle:hover path,

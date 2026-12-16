@@ -13,6 +13,11 @@ function getTheme(weekNum) {
   return bentoThemes[idx];
 }
 
+function extractLidColor(lid) {
+  const m = lid.match(/#[0-9a-fA-F]{6}/);
+  return m ? m[0] : lid;
+}
+
 function extractDishName(technique) {
   if (!technique) return null;
   const dash = technique.indexOf('—');
@@ -80,6 +85,7 @@ export default function WeekCard({ w }) {
     '--bt-box': theme.box,
     '--bt-box-ink': theme.boxInk,
     '--bt-lid': theme.lid,
+    '--bt-lid-solid': extractLidColor(theme.lid),
     '--bt-lid-ink': theme.lidInk,
     '--bt-protein-bg': theme.protein.bg,
     '--bt-protein-ink': theme.protein.ink,
@@ -102,6 +108,9 @@ export default function WeekCard({ w }) {
         const { reduce } = ctx.conditions;
         if (reduce) {
           gsap.set(lidRef.current, { xPercent: 100, autoAlpha: 0 });
+          const cells = cardRef.current.querySelectorAll('.bento-cell');
+          if (cells.length) gsap.set(cells, { autoAlpha: 1, scale: 1 });
+          setLidOpen(true);
           return;
         }
 
