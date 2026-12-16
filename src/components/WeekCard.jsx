@@ -110,12 +110,8 @@ export default function WeekCard({ w }) {
             trigger: cardRef.current,
             start: 'top 80%',
             end: 'bottom top',
-            toggleActions: 'play reverse play reverse',
-            onToggle: (self) => {
-              if (lidManualRef.current) {
-                self.disable();
-              }
-            },
+            toggleActions: 'play none none none',
+            onEnter: () => { if (!lidManualRef.current) setLidOpen(true); },
           },
         });
         scrollTriggerRef.current = tl.scrollTrigger;
