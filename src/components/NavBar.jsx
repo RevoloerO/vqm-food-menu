@@ -9,6 +9,9 @@ export default function NavBar() {
       <NavLink to="/recipes" className={({ isActive }) => (isActive ? 'active' : '')}>
         Recipes
       </NavLink>
+      <NavLink to="/trends" className={({ isActive }) => (isActive ? 'active' : '')}>
+        Trends
+      </NavLink>
     </nav>
   );
 }

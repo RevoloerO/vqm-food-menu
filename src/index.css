@@ -504,6 +504,187 @@ a { color: inherit; }
   .receipt-stamp { font-size: 14px; }
 }
 
+/* Shopping list button */
+.shopping-btn {
+  display: block;
+  margin: 12px auto 0;
+  font-family: var(--body); font-size: 13px; font-weight: 600;
+  color: var(--soy); background: var(--paper-2);
+  border: 1px solid var(--line); border-radius: 4px;
+  padding: 8px 20px; cursor: pointer;
+  transition: all .15s;
+}
+.shopping-btn:hover { background: var(--soy); color: var(--paper); border-color: var(--soy); }
+
+/* Shopping list overlay */
+.shopping-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(26,20,16,.5);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.shopping-list {
+  background: var(--receipt); border-radius: 8px;
+  max-width: 440px; width: 100%; max-height: 80vh;
+  overflow-y: auto; padding: 20px 24px;
+  font-family: var(--mono); font-size: 13px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.2);
+}
+.shopping-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.shopping-head h3 {
+  font-family: var(--display); font-weight: 700;
+  font-size: 18px; color: var(--ink);
+}
+.shopping-close {
+  background: none; border: none; font-size: 18px;
+  color: var(--pencil); cursor: pointer; padding: 4px;
+}
+.shopping-close:hover { color: var(--chili); }
+.shopping-progress {
+  font-size: 12px; color: var(--pencil); margin-bottom: 12px;
+}
+.shopping-items { list-style: none; }
+.shopping-item {
+  display: flex; align-items: baseline; gap: 8px;
+  padding: 6px 0; border-bottom: 1px dotted var(--line);
+  transition: opacity .15s;
+}
+.shopping-item.done { opacity: .5; }
+.shopping-item.done .shopping-name { text-decoration: line-through; }
+.shopping-check {
+  background: none; border: none; cursor: pointer;
+  padding: 0; flex-shrink: 0;
+}
+.shopping-box {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border: 1.5px solid var(--soy);
+  border-radius: 3px; font-size: 12px; color: var(--scallion);
+  font-weight: 700;
+}
+.shopping-name { flex-shrink: 1; min-width: 0; }
+.shopping-dots {
+  flex: 1; border-bottom: 1px dotted var(--pencil);
+  min-width: 16px; margin-bottom: 3px;
+}
+.shopping-price { white-space: nowrap; flex-shrink: 0; color: var(--soy); font-weight: 600; }
+.shopping-unparsed {
+  margin-top: 12px; padding: 10px 12px;
+  background: var(--paper); border-radius: 4px;
+  font-size: 12px; color: var(--pencil);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.shopping-unparsed-label { font-weight: 600; color: var(--chili); }
+
+/* Trends page */
+.trends-header { padding: 48px 0 24px; border-bottom: 1px solid var(--line); }
+.trends-header h1 {
+  font-family: var(--display); font-weight: 900;
+  font-size: clamp(28px, 7vw, 44px); color: var(--ink);
+}
+.trends-header .sub { margin-top: 8px; font-size: 15px; color: var(--pencil); }
+
+.trend-section { margin-top: 36px; }
+.trend-title {
+  font-family: var(--display); font-weight: 700;
+  font-size: 20px; color: var(--ink); margin-bottom: 8px;
+}
+.trend-note { font-size: 13px; color: var(--pencil); margin-bottom: 12px; }
+
+.trend-chart {
+  position: relative; display: flex; height: 220px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.trend-y-axis {
+  position: relative; width: 36px; flex-shrink: 0;
+}
+.trend-y-label {
+  position: absolute; right: 6px;
+  font-family: var(--mono); font-size: 10px; color: var(--pencil);
+  transform: translateY(50%);
+}
+.trend-bars {
+  flex: 1; display: flex; align-items: flex-end;
+  position: relative; gap: 1px; padding-bottom: 18px;
+}
+.trend-bar-col {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: flex-end; height: 100%;
+  position: relative;
+}
+.trend-bar {
+  width: 70%; border-radius: 2px 2px 0 0;
+  transition: height .3s ease;
+}
+.cost-bar { background: var(--chili); }
+.protein-bar { background: var(--scallion); }
+.trend-bar-empty { width: 70%; height: 2px; background: var(--line); border-radius: 1px; }
+.trend-bar-label {
+  position: absolute; bottom: 0;
+  font-family: var(--mono); font-size: 9px; color: var(--pencil);
+}
+.trend-target-band {
+  position: absolute; left: 0; right: 0;
+  background: rgba(74,107,47,.12);
+  border-top: 1px dashed var(--scallion);
+  border-bottom: 1px dashed var(--scallion);
+  pointer-events: none;
+}
+.trend-stats {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.trend-stat { display: flex; flex-direction: column; }
+.trend-stat-val {
+  font-family: var(--display); font-weight: 700;
+  font-size: 22px; color: var(--ink);
+}
+.trend-stat-lbl { font-size: 12px; color: var(--pencil); }
+
+/* Filter sidebar */
+.sidebar { margin-bottom: 24px; }
+.sidebar .filter { margin-bottom: 16px; }
+.sidebar .filter:last-of-type { margin-bottom: 0; }
+.filter-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 8px;
+}
+.filter-title {
+  font-family: var(--body); font-size: 13px; font-weight: 600;
+  color: var(--soy);
+}
+.filter-clear {
+  font-family: var(--body); font-size: 12px;
+  color: var(--pencil); background: none; border: none;
+  cursor: pointer; text-decoration: underline;
+}
+.filter-clear:hover { color: var(--chili); }
+.filter-list { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-opt {
+  display: flex; align-items: center; gap: 5px;
+  font-family: var(--body); font-size: 13px;
+  padding: 4px 10px; border-radius: 16px;
+  border: 1px solid var(--line); background: transparent;
+  color: var(--ink); cursor: pointer; transition: all .15s;
+}
+.filter-opt:hover { border-color: var(--soy); }
+.filter-opt.on {
+  background: var(--soy); color: var(--paper);
+  border-color: var(--soy);
+}
+.filter-box { display: none; }
+.filter-name { }
+.filter-count {
+  font-size: 11px; color: var(--pencil); opacity: .7;
+}
+.filter-opt.on .filter-count { color: var(--paper-2); }
+.filter-foot {
+  font-size: 12px; color: var(--pencil); margin-top: 10px;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .bento-lid { visibility: hidden; }

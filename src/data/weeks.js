@@ -490,6 +490,7 @@ export const weeks = [
       'chicken $8.40 ($2.26/lb on discount) · eggs $1.97 · Stouffer’s potatoes $4.86 · GV California veg $1.16 · Prego ~$0.50 (est.) · milk ~$0.45 (est.)',
     total: '~$17.34',
     perBox: '~$2.89 / portion × 6',
+    proteinG: 80,
     photo: true,
     img: 'images/week24.jpeg',
   },

@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import StatusBadge from './StatusBadge.jsx';
+import ShoppingList from './ShoppingList.jsx';
 import bentoThemes from '../data/bentoThemes.json';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -33,17 +34,21 @@ function parseCost(str) {
   return m ? parseFloat(m[1]) : null;
 }
 
+export const CARB_WORDS = ['rice', 'noodle', 'pasta', 'rotini', 'udon', 'risotto', 'potato', 'fries', 'bread', 'tortilla', 'wrap', 'bun'];
+export const VEG_WORDS = ['spinach', 'cabbage', 'lettuce', 'cucumber', 'okra', 'cilantro', 'carrot', 'broccoli', 'cauliflower', 'corn', 'bok choy', 'bean sprout', 'tomato', 'onion', 'pepper', 'celery', 'zucchini', 'mushroom', 'kimchi', 'coleslaw', 'salad', 'green', 'veggie', 'pickled', 'peas', 'asparagus', 'parsnip', 'sweet potato', 'beet', 'iceberg', 'veg'];
+export const PROTEIN_WORDS = ['chicken', 'drumstick', 'thigh', 'breast', 'wing', 'pork', 'beef', 'steak', 'fish', 'salmon', 'tilapia', 'sardine', 'shrimp', 'egg', 'spam', 'bacon', 'sausage', 'char siu', 'teriyaki', 'katsu', 'meatball', 'patty', 'luncheon', 'gizzard', 'tuna'];
+
 function categorizeComponents(components) {
   const cats = { protein: [], veg: [], carb: [], other: [] };
   for (const c of components) {
     const lo = c.label.toLowerCase();
-    const carbWords = ['rice', 'noodle', 'pasta', 'rotini', 'udon', 'risotto', 'potato', 'fries', 'bread', 'tortilla', 'wrap', 'bun'];
-    const vegWords = ['spinach', 'cabbage', 'lettuce', 'cucumber', 'okra', 'cilantro', 'carrot', 'broccoli', 'corn', 'bok choy', 'bean sprout', 'tomato', 'onion', 'pepper', 'celery', 'zucchini', 'mushroom', 'kimchi', 'coleslaw', 'salad', 'green', 'veggie', 'pickled'];
-    const proteinWords = ['chicken', 'drumstick', 'thigh', 'breast', 'wing', 'pork', 'beef', 'steak', 'fish', 'salmon', 'tilapia', 'sardine', 'shrimp', 'egg', 'spam', 'bacon', 'sausage', 'char siu', 'teriyaki', 'katsu', 'meatball', 'patty', 'luncheon'];
-    if (proteinWords.some(w => lo.includes(w))) cats.protein.push(c);
-    else if (carbWords.some(w => lo.includes(w))) cats.carb.push(c);
-    else if (vegWords.some(w => lo.includes(w))) cats.veg.push(c);
-    else cats.other.push(c);
+    const isProtein = PROTEIN_WORDS.some(w => lo.includes(w));
+    const isCarb = CARB_WORDS.some(w => lo.includes(w));
+    const isVeg = VEG_WORDS.some(w => lo.includes(w));
+    if (isProtein) cats.protein.push(c);
+    if (isVeg) cats.veg.push(c);
+    if (isCarb) cats.carb.push(c);
+    if (!isProtein && !isVeg && !isCarb) cats.other.push(c);
   }
   return cats;
 }
@@ -71,6 +76,7 @@ export default function WeekCard({ w }) {
   const [receiptOpen, setReceiptOpen] = useState(false);
   const receiptRef = useRef(null);
   const [lidOpen, setLidOpen] = useState(false);
+  const [shopOpen, setShopOpen] = useState(false);
   const lidManualRef = useRef(false);
   const scrollTriggerRef = useRef(null);
 
@@ -340,6 +346,24 @@ export default function WeekCard({ w }) {
             )}
           </div>
         </div>
+      )}
+
+      {w.breakdown && (
+        <button
+          type="button"
+          className="shopping-btn"
+          onClick={() => setShopOpen(true)}
+        >
+          Repeat this week
+        </button>
+      )}
+
+      {shopOpen && (
+        <ShoppingList
+          breakdown={w.breakdown}
+          weekNum={w.n}
+          onClose={() => setShopOpen(false)}
+        />
       )}
 
       {w.technique && (

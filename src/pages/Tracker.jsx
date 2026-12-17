@@ -1,17 +1,30 @@
 import { useMemo, useState } from 'react';
 import { weeks, PLACEMENT_TOTAL_WEEKS } from '../data/weeks.js';
-import WeekCard from '../components/WeekCard.jsx';
-import ProteinFilter from '../components/ProteinFilter.jsx';
+import WeekCard, { VEG_WORDS, CARB_WORDS } from '../components/WeekCard.jsx';
+import IngredientFilter from '../components/IngredientFilter.jsx';
 
 const PROTEIN_ORDER = ['Chicken', 'Beef', 'Pork', 'Sausage', 'Fish', 'Shrimp', 'Egg'];
 
+function extractIngredients(components, wordList) {
+  const found = new Set();
+  for (const c of components) {
+    const lo = c.label.toLowerCase();
+    for (const w of wordList) {
+      if (lo.includes(w)) found.add(w.charAt(0).toUpperCase() + w.slice(1));
+    }
+  }
+  return [...found];
+}
+
 export default function Tracker() {
-  const [selected, setSelected] = useState([]);
+  const [proteinSel, setProteinSel] = useState([]);
+  const [vegSel, setVegSel] = useState([]);
+  const [carbSel, setCarbSel] = useState([]);
 
   const locked = weeks.filter((w) => w.status === 'locked').length;
   const pct = Math.round((locked / PLACEMENT_TOTAL_WEEKS) * 100);
 
-  const options = useMemo(() => {
+  const proteinOptions = useMemo(() => {
     const counts = new Map();
     for (const w of weeks) {
       for (const p of w.proteins ?? []) counts.set(p, (counts.get(p) ?? 0) + 1);
@@ -25,13 +38,60 @@ export default function Tracker() {
       });
   }, []);
 
-  const visible = useMemo(() => {
-    if (selected.length === 0) return weeks;
-    return weeks.filter((w) => selected.some((p) => (w.proteins ?? []).includes(p)));
-  }, [selected]);
+  const vegOptions = useMemo(() => {
+    const counts = new Map();
+    for (const w of weeks) {
+      for (const v of extractIngredients(w.components, VEG_WORDS)) {
+        counts.set(v, (counts.get(v) ?? 0) + 1);
+      }
+    }
+    return [...counts.entries()]
+      .map(([name, count]) => ({ name, count }))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  }, []);
 
-  const toggle = (name) =>
-    setSelected((cur) => (cur.includes(name) ? cur.filter((x) => x !== name) : [...cur, name]));
+  const carbOptions = useMemo(() => {
+    const counts = new Map();
+    for (const w of weeks) {
+      for (const c of extractIngredients(w.components, CARB_WORDS)) {
+        counts.set(c, (counts.get(c) ?? 0) + 1);
+      }
+    }
+    return [...counts.entries()]
+      .map(([name, count]) => ({ name, count }))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  }, []);
+
+  const visible = useMemo(() => {
+    return weeks.filter((w) => {
+      if (proteinSel.length > 0 && !proteinSel.some((p) => (w.proteins ?? []).includes(p))) return false;
+      if (vegSel.length > 0) {
+        const vegs = extractIngredients(w.components, VEG_WORDS);
+        if (!vegSel.some(v => vegs.includes(v))) return false;
+      }
+      if (carbSel.length > 0) {
+        const carbs = extractIngredients(w.components, CARB_WORDS);
+        if (!carbSel.some(c => carbs.includes(c))) return false;
+      }
+      return true;
+    });
+  }, [proteinSel, vegSel, carbSel]);
+
+  const toggle = (key, name) => {
+    const setter = key === 'protein' ? setProteinSel : key === 'veg' ? setVegSel : setCarbSel;
+    setter((cur) => (cur.includes(name) ? cur.filter((x) => x !== name) : [...cur, name]));
+  };
+
+  const clear = (key) => {
+    const setter = key === 'protein' ? setProteinSel : key === 'veg' ? setVegSel : setCarbSel;
+    setter([]);
+  };
+
+  const sections = [
+    { key: 'protein', label: 'Protein', options: proteinOptions, selected: proteinSel },
+    { key: 'veg', label: 'Veg', options: vegOptions, selected: vegSel },
+    { key: 'carb', label: 'Carb', options: carbOptions, selected: carbSel },
+  ];
 
   return (
     <div className="wrap">
@@ -101,11 +161,10 @@ export default function Tracker() {
       </div>
 
       <div className="layout">
-        <ProteinFilter
-          options={options}
-          selected={selected}
+        <IngredientFilter
+          sections={sections}
           onToggle={toggle}
-          onClear={() => setSelected([])}
+          onClear={clear}
           shown={visible.length}
           total={weeks.length}
         />
@@ -116,7 +175,7 @@ export default function Tracker() {
           ))}
 
           {visible.length === 0 && (
-            <div className="empty">No weeks match that protein yet.</div>
+            <div className="empty">No weeks match those filters.</div>
           )}
         </div>
       </div>
