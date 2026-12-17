@@ -36,8 +36,10 @@ function parseCost(str) {
 
 export const CARB_WORDS = ['rice', 'noodle', 'pasta', 'rotini', 'udon', 'risotto', 'potato', 'fries', 'bread', 'tortilla', 'wrap', 'bun'];
 export const VEG_WORDS = ['spinach', 'cabbage', 'lettuce', 'cucumber', 'okra', 'cilantro', 'carrot', 'broccoli', 'cauliflower', 'corn', 'bok choy', 'bean sprout', 'tomato', 'onion', 'pepper', 'celery', 'zucchini', 'mushroom', 'kimchi', 'coleslaw', 'salad', 'green', 'veggie', 'pickled', 'peas', 'asparagus', 'parsnip', 'sweet potato', 'beet', 'iceberg', 'veg'];
-export const VEG_FILTER_WORDS = ['spinach', 'cabbage', 'lettuce', 'cucumber', 'okra', 'cilantro', 'carrot', 'broccoli', 'cauliflower', 'corn', 'bok choy', 'bean sprout', 'onion', 'pepper', 'celery', 'zucchini', 'mushroom', 'peas', 'asparagus', 'parsnip', 'sweet potato', 'beet'];
+export const VEG_FILTER_WORDS = ['spinach', 'cabbage', 'lettuce', 'cucumber', 'okra', 'cilantro', 'carrot', 'broccoli', 'cauliflower', 'corn', 'bok choy', 'bean sprout', 'onion', 'pepper', 'celery', 'zucchini', 'mushroom', 'peas', 'asparagus', 'parsnip', 'sweet potato', 'beet', 'green bean', 'california veg'];
 export const PROTEIN_WORDS = ['chicken', 'drumstick', 'thigh', 'breast', 'wing', 'pork', 'beef', 'steak', 'fish', 'salmon', 'tilapia', 'sardine', 'shrimp', 'egg', 'spam', 'bacon', 'sausage', 'char siu', 'teriyaki', 'katsu', 'meatball', 'patty', 'luncheon', 'gizzard', 'tuna'];
+
+const PROTEIN_DISH_PATTERNS = [/\bsardines?\s+in\s+tomato/i, /\bkimchi\s+tuna/i, /\btomato\s+(?:sauce|root)/i];
 
 function categorizeComponents(components) {
   const cats = { protein: [], veg: [], carb: [], other: [] };
@@ -45,7 +47,8 @@ function categorizeComponents(components) {
     const lo = c.label.toLowerCase();
     const isProtein = PROTEIN_WORDS.some(w => lo.includes(w));
     const isCarb = CARB_WORDS.some(w => lo.includes(w));
-    const isVeg = VEG_WORDS.some(w => lo.includes(w));
+    const isProteinDish = PROTEIN_DISH_PATTERNS.some(p => p.test(lo));
+    const isVeg = !isProteinDish && VEG_WORDS.some(w => lo.includes(w));
     if (isProtein) cats.protein.push(c);
     if (isVeg) cats.veg.push(c);
     if (isCarb) cats.carb.push(c);
@@ -78,6 +81,7 @@ export default function WeekCard({ w }) {
   const receiptRef = useRef(null);
   const [lidOpen, setLidOpen] = useState(false);
   const [shopOpen, setShopOpen] = useState(false);
+  const shopBtnRef = useRef(null);
   const lidManualRef = useRef(false);
   const scrollTriggerRef = useRef(null);
 
@@ -351,6 +355,7 @@ export default function WeekCard({ w }) {
 
       {w.breakdown && (
         <button
+          ref={shopBtnRef}
           type="button"
           className="shopping-btn"
           onClick={() => setShopOpen(true)}
@@ -363,7 +368,7 @@ export default function WeekCard({ w }) {
         <ShoppingList
           breakdown={w.breakdown}
           weekNum={w.n}
-          onClose={() => setShopOpen(false)}
+          onClose={() => { setShopOpen(false); shopBtnRef.current?.focus(); }}
         />
       )}
 

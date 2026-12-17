@@ -8,10 +8,15 @@ function parseShoppingItems(breakdown) {
   for (const part of parts) {
     if (/^(PROTEIN|NOTE)\b/i.test(part)) { unparsed.push(part); continue; }
     if (/\bpantry\b.*\bunpriced\b/i.test(part) && !/\$/.test(part)) { unparsed.push(part); continue; }
-    if (/\(separate\)/i.test(part) || /\bdinner side\b/i.test(part) || /\bnot part of the dish\b/i.test(part)) continue;
-    const m = part.match(/^(.+?)\s+~?(\$[\d.,]+)\b(.*)$/);
+    if (/\bseparate\b/i.test(part) || /\bdinner side\b/i.test(part) || /\bnot part of the dish\b/i.test(part)) continue;
+    const mParen = part.match(/^([^$]+?)\s*\([^)]*?(~?\$[\d.,]+)\b[^)]*\)\s*$/);
+    if (mParen) {
+      items.push({ name: mParen[1].trim(), price: mParen[2], checked: false });
+      continue;
+    }
+    const m = part.match(/^(.+?)\s+(~?\$[\d.,]+(?:\s*est\.?)?)\b(.*)$/);
     if (m) {
-      items.push({ name: m[1].trim(), price: m[2], checked: false });
+      items.push({ name: m[1].trim(), price: m[2].trim(), checked: false });
     } else {
       unparsed.push(part);
     }

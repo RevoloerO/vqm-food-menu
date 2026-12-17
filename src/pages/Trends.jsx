@@ -27,7 +27,7 @@ export default function Trends() {
 
   const W = 360;
   const H = 180;
-  const pad = { top: 10, right: 10, bottom: 24, left: 32 };
+  const pad = { top: 10, right: 10, bottom: 32, left: 40 };
   const cw = W - pad.left - pad.right;
   const ch = H - pad.top - pad.bottom;
   const barGap = 2;
@@ -42,8 +42,8 @@ export default function Trends() {
         <rect x={x} y={y} width={barW} height={h} fill="var(--chili)" rx="1">
           <title>Week {d.n}: ${d.cost?.toFixed(2) ?? '—'}</title>
         </rect>
-        {d.n % 2 === 1 && (
-          <text x={x + barW / 2} y={H - 4} textAnchor="middle" className="trend-svg-label">
+        {d.n % 4 === 1 && (
+          <text x={x + barW / 2} y={H - 6} textAnchor="middle" className="trend-svg-label">
             {d.n}
           </text>
         )}
@@ -66,8 +66,8 @@ export default function Trends() {
             <title>Week {d.n}: no data</title>
           </rect>
         )}
-        {d.n % 2 === 1 && (
-          <text x={x + barW / 2} y={H - 4} textAnchor="middle" className="trend-svg-label">
+        {d.n % 4 === 1 && (
+          <text x={x + barW / 2} y={H - 6} textAnchor="middle" className="trend-svg-label">
             {d.n}
           </text>
         )}
@@ -81,7 +81,7 @@ export default function Trends() {
     costTicks.push(
       <g key={i}>
         <line x1={pad.left} x2={W - pad.right} y1={y} y2={y} stroke="var(--line)" strokeWidth="0.5" />
-        <text x={pad.left - 4} y={y + 3} textAnchor="end" className="trend-svg-tick">${i}</text>
+        <text x={pad.left - 4} y={y + 4} textAnchor="end" className="trend-svg-tick">${i}</text>
       </g>
     );
   }
@@ -92,7 +92,7 @@ export default function Trends() {
     proteinTicks.push(
       <g key={i}>
         <line x1={pad.left} x2={W - pad.right} y1={y} y2={y} stroke="var(--line)" strokeWidth="0.5" />
-        <text x={pad.left - 4} y={y + 3} textAnchor="end" className="trend-svg-tick">{i}g</text>
+        <text x={pad.left - 4} y={y + 4} textAnchor="end" className="trend-svg-tick">{i}g</text>
       </g>
     );
   }
