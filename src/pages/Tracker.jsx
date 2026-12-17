@@ -1,9 +1,28 @@
 import { useMemo, useState } from 'react';
 import { weeks, PLACEMENT_TOTAL_WEEKS } from '../data/weeks.js';
-import WeekCard, { VEG_WORDS, CARB_WORDS } from '../components/WeekCard.jsx';
+import WeekCard, { VEG_WORDS, VEG_FILTER_WORDS, CARB_WORDS, PROTEIN_WORDS } from '../components/WeekCard.jsx';
 import IngredientFilter from '../components/IngredientFilter.jsx';
 
 const PROTEIN_ORDER = ['Chicken', 'Beef', 'Pork', 'Sausage', 'Fish', 'Shrimp', 'Egg'];
+
+const VEG_MERGE = { iceberg: 'lettuce' };
+const VEG_FALSE_PATTERNS = [/\bsardines?\s+in\s+tomato/i, /\bkimchi\s+tuna/i, /\btomato\s+(?:sauce|root)/i];
+
+function extractFilterVegs(components) {
+  const found = new Set();
+  for (const c of components) {
+    const lo = c.label.toLowerCase();
+    if (VEG_FALSE_PATTERNS.some(p => p.test(lo))) continue;
+    for (const w of VEG_FILTER_WORDS) {
+      if (lo.includes(w)) {
+        const key = VEG_MERGE[w] || w;
+        found.add(key.charAt(0).toUpperCase() + key.slice(1));
+      }
+    }
+    if (lo.includes('iceberg')) found.add('Lettuce');
+  }
+  return [...found];
+}
 
 function extractIngredients(components, wordList) {
   const found = new Set();
@@ -41,7 +60,7 @@ export default function Tracker() {
   const vegOptions = useMemo(() => {
     const counts = new Map();
     for (const w of weeks) {
-      for (const v of extractIngredients(w.components, VEG_WORDS)) {
+      for (const v of extractFilterVegs(w.components)) {
         counts.set(v, (counts.get(v) ?? 0) + 1);
       }
     }
@@ -66,7 +85,7 @@ export default function Tracker() {
     return weeks.filter((w) => {
       if (proteinSel.length > 0 && !proteinSel.some((p) => (w.proteins ?? []).includes(p))) return false;
       if (vegSel.length > 0) {
-        const vegs = extractIngredients(w.components, VEG_WORDS);
+        const vegs = extractFilterVegs(w.components);
         if (!vegSel.some(v => vegs.includes(v))) return false;
       }
       if (carbSel.length > 0) {

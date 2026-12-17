@@ -36,6 +36,7 @@ function parseCost(str) {
 
 export const CARB_WORDS = ['rice', 'noodle', 'pasta', 'rotini', 'udon', 'risotto', 'potato', 'fries', 'bread', 'tortilla', 'wrap', 'bun'];
 export const VEG_WORDS = ['spinach', 'cabbage', 'lettuce', 'cucumber', 'okra', 'cilantro', 'carrot', 'broccoli', 'cauliflower', 'corn', 'bok choy', 'bean sprout', 'tomato', 'onion', 'pepper', 'celery', 'zucchini', 'mushroom', 'kimchi', 'coleslaw', 'salad', 'green', 'veggie', 'pickled', 'peas', 'asparagus', 'parsnip', 'sweet potato', 'beet', 'iceberg', 'veg'];
+export const VEG_FILTER_WORDS = ['spinach', 'cabbage', 'lettuce', 'cucumber', 'okra', 'cilantro', 'carrot', 'broccoli', 'cauliflower', 'corn', 'bok choy', 'bean sprout', 'onion', 'pepper', 'celery', 'zucchini', 'mushroom', 'peas', 'asparagus', 'parsnip', 'sweet potato', 'beet'];
 export const PROTEIN_WORDS = ['chicken', 'drumstick', 'thigh', 'breast', 'wing', 'pork', 'beef', 'steak', 'fish', 'salmon', 'tilapia', 'sardine', 'shrimp', 'egg', 'spam', 'bacon', 'sausage', 'char siu', 'teriyaki', 'katsu', 'meatball', 'patty', 'luncheon', 'gizzard', 'tuna'];
 
 function categorizeComponents(components) {
